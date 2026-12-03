@@ -48,6 +48,9 @@ public:
     int updateInterval() const { return _updateInterval; }
 
     void setNmeaSourceDevice(QIODevice *device);
+    /// Tears down any active NMEA source and falls back to the platform's default
+    /// position source (e.g. the integrated Android GPS).
+    void resetNmeaSourceDevice();
 
 signals:
     void gcsPositionChanged(QGeoCoordinate gcsPosition);
@@ -93,6 +96,6 @@ private:
     QGCCompass *_compass = nullptr;
 
     static constexpr qreal kMinHorizonalAccuracyMeters = 100.;
-    static constexpr qreal kMinVerticalAccuracyMeters = 10.;
+    static constexpr qreal kMinVerticalAccuracyMeters = 100.;
     static constexpr qreal kMinDirectionAccuracyDegrees = 30.;
 };
